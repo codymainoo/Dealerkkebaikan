@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Details | Iron & Anvil Custom Co.</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',
+                            dark: '#141414',
+                            gray: '#2d2d2d',
+                            lightgray: '#888888',
+                            accent: '#D35400',
+                            accentHover: '#E67E22',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Shared stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Sticky Navigation -->
+    <nav class="fixed w-full z-50 py-6 px-6 md:px-12 flex justify-between items-center top-0 transition-all duration-300">
+        <a href="index.html" class="logo cursor-pointer font-heading text-2xl font-bold tracking-widest uppercase flex flex-col leading-none">
+            <span>Iron &</span>
+            <span class="text-brand-accent">Anvil</span>
+        </a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex gap-8 items-center">
+            <a href="index.html" class="nav-link" data-target="home">Showroom</a>
+            <a href="catalog.html" class="nav-link" data-target="catalog">Catalog</a>
+            <a href="workshop.html" class="nav-link" data-target="workshop">Workshop</a>
+            <a href="gallery.html" class="nav-link" data-target="gallery">Gallery</a>
+            <a href="story.html" class="nav-link" data-target="about">Story</a>
+        </div>
+
+        <div class="hidden md:block">
+            <a href="contact.html" class="btn-custom py-2 px-6 text-xs">Book Build</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-white" id="mobile-menu-btn">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-black z-40 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-center items-center gap-8 font-heading text-2xl uppercase tracking-wider">
+        <button class="absolute top-8 right-8 text-white" id="close-menu-btn">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <a href="index.html" class="mobile-nav-link hover:text-brand-accent transition-colors" data-target="home">Showroom</a>
+        <a href="catalog.html" class="mobile-nav-link hover:text-brand-accent transition-colors" data-target="catalog">Catalog</a>
+        <a href="workshop.html" class="mobile-nav-link hover:text-brand-accent transition-colors" data-target="workshop">Workshop</a>
+        <a href="gallery.html" class="mobile-nav-link hover:text-brand-accent transition-colors" data-target="gallery">Gallery</a>
+        <a href="story.html" class="mobile-nav-link hover:text-brand-accent transition-colors" data-target="about">Story</a>
+        <a href="contact.html" class="mobile-nav-link text-brand-accent" data-target="contact">Book Build</a>
+    </div>
+
+    <!-- MAIN CONTAINER FOR DETAIL -->
+    <main id="main-content">
+
+        <!-- ==================== MOTOR DETAIL PAGE ==================== -->
+        <section id="page-detail" class="page-section">
+            <div class="relative">
+                <a href="catalog.html" class="absolute top-8 left-6 md:left-12 z-20 flex items-center gap-2 text-xs uppercase tracking-widest hover:text-brand-accent transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg> Back to Catalog
+                </a>
+            </div>
+
+            <!-- Detail Hero -->
+            <div class="relative h-[70vh] w-full mt-12">
+                <img id="bike-hero-img" src="https://images.unsplash.com/photo-1558980394-0a37c6fce3fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Detail Hero" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent"></div>
+                <div class="absolute bottom-0 left-0 w-full p-6 md:p-12 z-10">
+                    <span id="bike-category-label" class="text-brand-accent uppercase tracking-widest font-bold text-sm mb-2 block">Cafe Racer</span>
+                    <h1 id="bike-title" class="heading-xl">The Shadow Runner</h1>
+                </div>
+            </div>
+
+            <!-- Detail Content -->
+            <div class="max-w-7xl mx-auto px-6 md:px-12 py-16 grid grid-cols-1 lg:grid-cols-3 gap-12">
+                
+                <!-- Left: Story & Gallery -->
+                <div class="lg:col-span-2">
+                    <h2 class="heading-md mb-6">The Build Story</h2>
+                    <div id="bike-story-container" class="space-y-6 text-brand-lightgray font-light leading-relaxed mb-12">
+                        <!-- Story paragraphs injected by JS -->
+                    </div>
+
+                    <!-- Mini Gallery -->
+                    <div class="grid grid-cols-2 gap-4 mb-12">
+                        <div class="img-container aspect-square"><img id="bike-gallery-1" src="" alt="Detail 1"></div>
+                        <div class="img-container aspect-square"><img id="bike-gallery-2" src="" alt="Detail 2"></div>
+                    </div>
+                </div>
+
+                <!-- Right: Specs & CTA -->
+                <div class="bg-brand-dark p-8 rounded-sm border border-white/5 h-fit sticky top-32">
+                    <h3 class="font-heading text-2xl uppercase font-bold mb-6">Specifications</h3>
+                    
+                    <div class="spec-grid mb-8">
+                        <div class="spec-item">
+                            <span class="spec-label">Base Model</span>
+                            <span id="spec-base" class="spec-value text-sm mt-1">-</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Year</span>
+                            <span id="spec-year" class="spec-value text-sm mt-1">-</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Engine</span>
+                            <span id="spec-engine" class="spec-value text-sm mt-1">-</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Exhaust</span>
+                            <span id="spec-exhaust" class="spec-value text-sm mt-1">-</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Suspension</span>
+                            <span id="spec-suspension" class="spec-value text-sm mt-1">-</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Bodywork</span>
+                            <span id="spec-bodywork" class="spec-value text-sm mt-1">-</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-white/10 pt-6">
+                        <p class="text-sm text-brand-lightgray mb-4">Inspired by this build? Let's discuss your vision.</p>
+                        <a href="contact.html" class="btn-custom btn-primary w-full text-center">Consult With Builder</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-black border-t border-white/10 pt-16 pb-8 mt-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="font-heading text-2xl font-bold tracking-widest uppercase flex flex-col leading-none mb-6">
+                        <span>Iron &</span>
+                        <span class="text-brand-accent">Anvil</span>
+                    </div>
+                    <p class="text-brand-lightgray text-sm max-w-sm">Premium custom motorcycles forged for those who refuse to ride stock. Built in Neo-Jakarta, ridden worldwide.</p>
+                </div>
+                <div>
+                    <h4 class="font-heading uppercase tracking-widest text-sm mb-4">Sitemap</h4>
+                    <ul class="space-y-2 text-sm text-brand-lightgray">
+                        <li><a href="catalog.html" class="hover:text-brand-accent transition-colors">Catalog</a></li>
+                        <li><a href="workshop.html" class="hover:text-brand-accent transition-colors">Workshop</a></li>
+                        <li><a href="story.html" class="hover:text-brand-accent transition-colors">Story</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-accent transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading uppercase tracking-widest text-sm mb-4">Social</h4>
+                    <ul class="space-y-2 text-sm text-brand-lightgray">
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Instagram</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">YouTube</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Pinterest</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-brand-lightgray">
+                <p>&copy; 2026 Iron & Anvil Custom Co. All rights reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    
+    <!-- Central scripts -->
+    <script src="main.js"></script>
+    <script>
+        // Data Store for Builds
+        const bikeData = {
+            'shadow-runner': {
+                name: 'The Shadow Runner',
+                category: 'Cafe Racer',
+                heroImage: 'https://images.unsplash.com/photo-1558980394-0a37c6fce3fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
+                baseModel: 'Triumph Thruxton 1200',
+                year: '2021',
+                engine: '1200cc Parallel Twin',
+                exhaust: 'Custom Stainless 2-into-1',
+                suspension: 'Ohlins Fully Adjustable',
+                bodywork: 'Hand-formed Aluminum',
+                story: [
+                    'The client wanted a machine that looked fast while standing still. Starting with a modern Triumph Thruxton 1200, we stripped it down to the bare frame. The goal was to eliminate any visual clutter and create a straight line from the headlight to the tail cowl, a hallmark of classic cafe racer design.',
+                    'We fabricated a custom subframe to support the bespoke aluminum tail section, housing the integrated LED lighting. The tank was stripped, brushed, and clear-coated to showcase the raw metal beneath, contrasted by a deep, gloss black chassis.'
+                ],
+                gallery: [
+                    'https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+                    'https://images.unsplash.com/photo-1616782255744-8c87fdf31778?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80'
+                ]
+            },
+            'desert-wolf': {
+                name: 'Desert Wolf',
+                category: 'Scrambler',
+                heroImage: 'https://images.unsplash.com/photo-1610647752706-3bb12232b3ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1453&q=80',
+                baseModel: 'Ducati Scrambler 800',
+                year: '2019',
+                engine: '803cc L-Twin',
+                exhaust: 'Custom High-mount Termignoni',
+                suspension: 'Kayaba Upside Down',
+                bodywork: 'Sand-textured composite panels',
+                story: [
+                    'Built for wild trails and urban escapes, the Desert Wolf is a gritty reimagining of the Ducati Scrambler. We raised the suspension, fitted high-clearance fenders, and installed rugged crash bars to make it truly dual-sport.',
+                    'The tank has been painted in a matte desert sand texture, offset by dark rust details. Off-road footpegs, high handlebars, and Pirelli Scorpion tires prepare this machine for any terrain.'
+                ],
+                gallery: [
+                    'https://images.unsplash.com/photo-1558981000-f294a6ed32b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+                    'https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80'
+                ]
+            },
+            'iron-fist': {
+                name: 'Iron Fist',
+                category: 'Bobber',
+                heroImage: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+                baseModel: 'Harley Davidson Sportster',
+                year: '2015',
+                engine: '1200cc Evolution V-Twin',
+                exhaust: 'Vance & Hines Shortshots (mod)',
+                suspension: 'Slammed Rear Shocks',
+                bodywork: 'Chopped Fenders, Solo spring seat',
+                story: [
+                    'The Iron Fist bobber project is all about muscle, stance, and vintage character. We slammed the rear suspension, chopped the rear fender, and installed a classic leather spring solo seat to create a low, aggressive profile.',
+                    'The V-Twin engine was blacked out, and the peanut tank was finished in an industrial raw iron style with clear coating, showing the heat marks from our welding torch.'
+                ],
+                gallery: [
+                    'https://images.unsplash.com/photo-1534430480872-3498386e7856?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+                    'https://images.unsplash.com/photo-1590656364028-3f04b1262d14?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80'
+                ]
+            },
+            'night-stalker': {
+                name: 'Night Stalker',
+                category: 'Tracker',
+                heroImage: 'https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+                baseModel: 'Yamaha SR400',
+                year: '2018',
+                engine: '399cc Air-cooled Single',
+                exhaust: 'Custom Cone Megaphone',
+                suspension: 'Progressive Dual Shocks',
+                bodywork: 'Lightweight street tracker plates',
+                story: [
+                    'Designed for fast city sprints, the Night Stalker is a lightweight street tracker based on the legendary Yamaha SR400. We replaced the heavy stock bodywork with custom aluminum side plates and an ultra-narrow flat tracker seat.',
+                    'The entire motorcycle is murdered out in matte black, with only small burnt orange accents on the hubs and levers. A high-performance single-cylinder engine makes it incredibly nimble.'
+                ],
+                gallery: [
+                    'https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80',
+                    'https://images.unsplash.com/photo-1534430480872-3498386e7856?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80'
+                ]
+            }
+        };
+
+        // Populate dynamic bike information from URL parameters
+        function initPageAnimations() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const bikeId = urlParams.get('bike') || 'shadow-runner'; // Default fallback
+            
+            const bike = bikeData[bikeId] || bikeData['shadow-runner'];
+            
+            // Set Titles & Labels
+            document.title = `${bike.name} | Iron & Anvil Custom Co.`;
+            document.getElementById('bike-title').innerText = bike.name;
+            document.getElementById('bike-category-label').innerText = bike.category;
+            
+            // Set Hero Image
+            document.getElementById('bike-hero-img').src = bike.heroImage;
+            document.getElementById('bike-hero-img').alt = bike.name;
+            
+            // Set Specifications
+            document.getElementById('spec-base').innerText = bike.baseModel;
+            document.getElementById('spec-year').innerText = bike.year;
+            document.getElementById('spec-engine').innerText = bike.engine;
+            document.getElementById('spec-exhaust').innerText = bike.exhaust;
+            document.getElementById('spec-suspension').innerText = bike.suspension;
+            document.getElementById('spec-bodywork').innerText = bike.bodywork;
+            
+            // Set Story
+            const storyContainer = document.getElementById('bike-story-container');
+            storyContainer.innerHTML = '';
+            bike.story.forEach(paragraph => {
+                const p = document.createElement('p');
+                p.innerText = paragraph;
+                storyContainer.appendChild(p);
+            });
+            
+            // Set Gallery Images
+            document.getElementById('bike-gallery-1').src = bike.gallery[0];
+            document.getElementById('bike-gallery-2').src = bike.gallery[1];
+            document.getElementById('bike-gallery-1').alt = `${bike.name} Close Up 1`;
+            document.getElementById('bike-gallery-2').alt = `${bike.name} Close Up 2`;
+            
+            // Trigger ScrollTrigger refresh now that page elements have loaded
+            ScrollTrigger.refresh();
+        }
+    </script>
+</body>
+</html>

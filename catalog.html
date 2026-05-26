@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalog | Iron & Anvil Custom Co.</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',
+                            dark: '#141414',
+                            gray: '#2d2d2d',
+                            lightgray: '#888888',
+                            accent: '#D35400',
+                            accentHover: '#E67E22',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Shared stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Sticky Navigation -->
+    <nav class="fixed w-full z-50 py-6 px-6 md:px-12 flex justify-between items-center top-0 transition-all duration-300">
+        <a href="index.html" class="logo cursor-pointer font-heading text-2xl font-bold tracking-widest uppercase flex flex-col leading-none">
+            <span>Iron &</span>
+            <span class="text-brand-accent">Anvil</span>
+        </a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex gap-8 items-center">
+            <a href="index.html" class="nav-link" data-target="home">Showroom</a>
+            <a href="catalog.html" class="nav-link active" data-target="catalog">Catalog</a>
+            <a href="workshop.html" class="nav-link" data-target="workshop">Workshop</a>
+            <a href="gallery.html" class="nav-link" data-target="gallery">Gallery</a>
+            <a href="story.html" class="nav-link" data-target="about">Story</a>
+        </div>
+
+        <div class="hidden md:block">
+            <a href="contact.html" class="btn-custom py-2 px-6 text-xs">Book Build</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-white" id="mobile-menu-btn">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-black z-40 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-center items-center gap-8 font-heading text-2xl uppercase tracking-wider">
+        <button class="absolute top-8 right-8 text-white" id="close-menu-btn">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <a href="index.html" class="mobile-nav-link hover:text-brand-accent transition-colors" data-target="home">Showroom</a>
+        <a href="catalog.html" class="mobile-nav-link hover:text-brand-accent transition-colors active" data-target="catalog">Catalog</a>
+        <a href="workshop.html" class="mobile-nav-link hover:text-brand-accent transition-colors" data-target="workshop">Workshop</a>
+        <a href="gallery.html" class="mobile-nav-link hover:text-brand-accent transition-colors" data-target="gallery">Gallery</a>
+        <a href="story.html" class="mobile-nav-link hover:text-brand-accent transition-colors" data-target="about">Story</a>
+        <a href="contact.html" class="mobile-nav-link text-brand-accent" data-target="contact">Book Build</a>
+    </div>
+
+    <!-- MAIN CONTAINER FOR CATALOG -->
+    <main id="main-content">
+
+        <!-- ==================== CATALOG PAGE ==================== -->
+        <section id="page-catalog" class="page-section">
+            <div class="max-w-7xl mx-auto px-6 md:px-12 py-12">
+                
+                <div class="mb-12 gs-reveal">
+                    <h1 class="heading-lg mb-4">The <span class="text-brand-accent">Catalog</span></h1>
+                    <p class="text-brand-lightgray max-w-lg">Browse our portfolio of completed builds. Filter by style to find the inspiration for your next machine.</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="flex flex-wrap gap-6 mb-12 border-b border-white/10 pb-6 gs-reveal">
+                    <button class="filter-btn active uppercase tracking-wider font-bold" data-filter="all">All Builds</button>
+                    <button class="filter-btn uppercase tracking-wider" data-filter="cafe-racer">Cafe Racer</button>
+                    <button class="filter-btn uppercase tracking-wider" data-filter="scrambler">Scrambler</button>
+                    <button class="filter-btn uppercase tracking-wider" data-filter="bobber">Bobber</button>
+                    <button class="filter-btn uppercase tracking-wider" data-filter="tracker">Tracker</button>
+                </div>
+
+                <!-- Catalog Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Card 1 (Cafe Racer) -->
+                    <div class="catalog-card group bg-brand-dark rounded-sm overflow-hidden border border-white/5 hover:border-brand-accent/50 transition-colors cursor-pointer gs-reveal" data-category="cafe-racer" onclick="window.location.href='detail.html?bike=shadow-runner'">
+                        <div class="img-container aspect-video">
+                            <img src="https://images.unsplash.com/photo-1558980394-0a37c6fce3fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Shadow Runner">
+                            <div class="absolute top-4 left-4 bg-black/80 backdrop-blur-sm px-3 py-1 text-xs uppercase tracking-widest text-brand-accent font-bold">Cafe Racer</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-heading text-xl font-bold mb-1 group-hover:text-brand-accent transition-colors">The Shadow Runner</h3>
+                            <p class="text-brand-lightgray text-sm mb-4">Triumph Thruxton 1200 / 2021</p>
+                            <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-4">
+                                <span class="text-sm font-medium">Est. Build: $15,000</span>
+                                <span class="text-xs uppercase tracking-wider text-brand-lightgray group-hover:text-white transition-colors flex items-center gap-1">View Details <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 (Scrambler) -->
+                    <div class="catalog-card group bg-brand-dark rounded-sm overflow-hidden border border-white/5 hover:border-brand-accent/50 transition-colors cursor-pointer gs-reveal" data-category="scrambler" onclick="window.location.href='detail.html?bike=desert-wolf'">
+                        <div class="img-container aspect-video">
+                            <img src="https://images.unsplash.com/photo-1610647752706-3bb12232b3ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1453&q=80" alt="Desert Wolf">
+                            <div class="absolute top-4 left-4 bg-black/80 backdrop-blur-sm px-3 py-1 text-xs uppercase tracking-widest text-brand-accent font-bold">Scrambler</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-heading text-xl font-bold mb-1 group-hover:text-brand-accent transition-colors">Desert Wolf</h3>
+                            <p class="text-brand-lightgray text-sm mb-4">Ducati Scrambler 800 / 2019</p>
+                            <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-4">
+                                <span class="text-sm font-medium">Est. Build: $12,500</span>
+                                <span class="text-xs uppercase tracking-wider text-brand-lightgray group-hover:text-white transition-colors flex items-center gap-1">View Details <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 (Bobber) -->
+                    <div class="catalog-card group bg-brand-dark rounded-sm overflow-hidden border border-white/5 hover:border-brand-accent/50 transition-colors cursor-pointer gs-reveal" data-category="bobber" onclick="window.location.href='detail.html?bike=iron-fist'">
+                        <div class="img-container aspect-video">
+                            <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Iron Fist">
+                            <div class="absolute top-4 left-4 bg-black/80 backdrop-blur-sm px-3 py-1 text-xs uppercase tracking-widest text-brand-accent font-bold">Bobber</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-heading text-xl font-bold mb-1 group-hover:text-brand-accent transition-colors">Iron Fist</h3>
+                            <p class="text-brand-lightgray text-sm mb-4">Harley Davidson Sportster / 2015</p>
+                            <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-4">
+                                <span class="text-sm font-medium">Est. Build: $18,000</span>
+                                <span class="text-xs uppercase tracking-wider text-brand-lightgray group-hover:text-white transition-colors flex items-center gap-1">View Details <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></span>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- Card 4 (Tracker) -->
+                     <div class="catalog-card group bg-brand-dark rounded-sm overflow-hidden border border-white/5 hover:border-brand-accent/50 transition-colors cursor-pointer gs-reveal" data-category="tracker" onclick="window.location.href='detail.html?bike=night-stalker'">
+                        <div class="img-container aspect-video">
+                            <img src="https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Night Stalker">
+                            <div class="absolute top-4 left-4 bg-black/80 backdrop-blur-sm px-3 py-1 text-xs uppercase tracking-widest text-brand-accent font-bold">Tracker</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-heading text-xl font-bold mb-1 group-hover:text-brand-accent transition-colors">Night Stalker</h3>
+                            <p class="text-brand-lightgray text-sm mb-4">Yamaha SR400 / 2018</p>
+                            <div class="flex justify-between items-center border-t border-white/10 pt-4 mt-4">
+                                <span class="text-sm font-medium">Est. Build: $9,500</span>
+                                <span class="text-xs uppercase tracking-wider text-brand-lightgray group-hover:text-white transition-colors flex items-center gap-1">View Details <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-black border-t border-white/10 pt-16 pb-8 mt-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="font-heading text-2xl font-bold tracking-widest uppercase flex flex-col leading-none mb-6">
+                        <span>Iron &</span>
+                        <span class="text-brand-accent">Anvil</span>
+                    </div>
+                    <p class="text-brand-lightgray text-sm max-w-sm">Premium custom motorcycles forged for those who refuse to ride stock. Built in Neo-Jakarta, ridden worldwide.</p>
+                </div>
+                <div>
+                    <h4 class="font-heading uppercase tracking-widest text-sm mb-4">Sitemap</h4>
+                    <ul class="space-y-2 text-sm text-brand-lightgray">
+                        <li><a href="catalog.html" class="hover:text-brand-accent transition-colors font-bold text-white">Catalog</a></li>
+                        <li><a href="workshop.html" class="hover:text-brand-accent transition-colors">Workshop</a></li>
+                        <li><a href="story.html" class="hover:text-brand-accent transition-colors">Story</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-accent transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading uppercase tracking-widest text-sm mb-4">Social</h4>
+                    <ul class="space-y-2 text-sm text-brand-lightgray">
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Instagram</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">YouTube</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Pinterest</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-brand-lightgray">
+                <p>&copy; 2026 Iron & Anvil Custom Co. All rights reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    
+    <!-- Central scripts -->
+    <script src="main.js"></script>
+    <script>
+        // Page-specific behaviors (Category Filtering)
+        function initPageAnimations() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.catalog-card');
+            
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active', 'font-bold', 'text-white'));
+                    btn.classList.add('active', 'font-bold', 'text-white');
+                    
+                    const filterValue = btn.getAttribute('data-filter');
+                    
+                    cards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'block';
+                            // Fade in visually
+                            gsap.fromTo(card, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 });
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                    
+                    // Recalculate GSAP ScrollTrigger trigger points
+                    ScrollTrigger.refresh();
+                });
+            });
+        }
+    </script>
+</body>
+</html>

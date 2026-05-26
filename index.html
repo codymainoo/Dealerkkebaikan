@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron & Anvil Custom Co. | Premium Motorcycle Builders</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Oswald for industrial/bold headings, Inter for clean body text -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (via CDN for simplicity, purely for utility classes to keep HTML clean) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',
+                            dark: '#141414',
+                            gray: '#2d2d2d',
+                            lightgray: '#888888',
+                            accent: '#D35400', // Burnt Orange/Rust
+                            accentHover: '#E67E22',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Shared stylesheet for premium custom design -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-text gs-reveal-up">Igniting Engines</div>
+        <div class="loader-bar-container">
+            <div class="loader-bar" id="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation -->
+    <nav class="fixed w-full z-50 py-6 px-6 md:px-12 flex justify-between items-center top-0 transition-all duration-300">
+        <a href="index.html" class="logo cursor-pointer font-heading text-2xl font-bold tracking-widest uppercase flex flex-col leading-none">
+            <span>Iron &</span>
+            <span class="text-brand-accent">Anvil</span>
+        </a>
+        
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex gap-8 items-center">
+            <a href="index.html" class="nav-link active" data-target="home">Showroom</a>
+            <a href="catalog.html" class="nav-link" data-target="catalog">Catalog</a>
+            <a href="workshop.html" class="nav-link" data-target="workshop">Workshop</a>
+            <a href="gallery.html" class="nav-link" data-target="gallery">Gallery</a>
+            <a href="about.html" class="nav-link" data-target="about">About</a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-4">
+            <a href="signin.html" class="nav-link text-brand-lightgray hover:text-white">Sign In</a>
+            <a href="contact.html" class="btn-custom py-2 px-6 text-xs">Book Build</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-white" id="mobile-menu-btn">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-black z-40 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-center items-center gap-8 font-heading text-2xl uppercase tracking-wider">
+        <button class="absolute top-8 right-8 text-white" id="close-menu-btn">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <a href="index.html" class="mobile-nav-link hover:text-brand-accent transition-colors active" data-target="home">Showroom</a>
+        <a href="catalog.html" class="mobile-nav-link hover:text-brand-accent transition-colors" data-target="catalog">Catalog</a>
+        <a href="workshop.html" class="mobile-nav-link hover:text-brand-accent transition-colors" data-target="workshop">Workshop</a>
+        <a href="gallery.html" class="mobile-nav-link hover:text-brand-accent transition-colors" data-target="gallery">Gallery</a>
+        <a href="about.html" class="mobile-nav-link hover:text-brand-accent transition-colors" data-target="about">About</a>
+        <a href="signin.html" class="mobile-nav-link hover:text-brand-accent transition-colors">Sign In</a>
+        <a href="contact.html" class="mobile-nav-link text-brand-accent" data-target="contact">Book Build</a>
+    </div>
+
+    <!-- MAIN CONTAINER FOR SHOWROOM -->
+    <main id="main-content">
+
+        <!-- ==================== HOME PAGE ==================== -->
+        <section id="page-home" class="page-section !pt-0">
+            <!-- Hero -->
+            <div class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 z-0 bg-black">
+                    <!-- Cinematic dark motorcycle image -->
+                    <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Hero Motorcycle" class="w-full h-full object-cover opacity-60 scale-105 parallax-bg">
+                    <div class="absolute inset-0 bg-gradient-radial from-transparent to-brand-black opacity-80"></div>
+                </div>
+                
+                <div class="relative z-10 text-center px-4 flex flex-col items-center">
+                    <p class="font-heading text-brand-accent tracking-[0.3em] uppercase text-sm mb-4 gs-reveal-up">Forged in Steel. Ridden with Soul.</p>
+                    <h1 class="heading-xl mb-6 gs-reveal-up" style="animation-delay: 0.2s;">Metal <span class="text-stroke">Meets</span><br>Mastery</h1>
+                    <a href="catalog.html" class="btn-custom btn-primary mt-4 gs-reveal-up" style="animation-delay: 0.4s;">Explore The Builds</a>
+                </div>
+
+                <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gs-reveal-up" style="animation-delay: 0.6s;">
+                    <span class="text-xs uppercase tracking-widest text-brand-lightgray mb-2">Scroll to discover</span>
+                    <div class="w-[1px] h-12 bg-gradient-to-b from-brand-accent to-transparent"></div>
+                </div>
+            </div>
+
+            <!-- Featured Showcase -->
+            <div class="py-24 px-6 md:px-12 bg-brand-black relative">
+                <div class="max-w-7xl mx-auto">
+                    <div class="flex flex-col md:flex-row justify-between items-end mb-16 gs-reveal">
+                        <div>
+                            <h2 class="heading-lg">Featured <span class="text-brand-accent">Creations</span></h2>
+                            <p class="text-brand-lightgray mt-4 max-w-md font-light">Bespoke machines tailored to the individual. Explore our latest masterpieces straight from the anvil.</p>
+                        </div>
+                        <a href="catalog.html" class="btn-custom hidden md:inline-flex mt-6 md:mt-0">View All Builds</a>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                        <!-- Featured Item 1 -->
+                        <a href="detail.html?bike=shadow-runner" class="group cursor-pointer gs-reveal block">
+                            <div class="img-container aspect-[4/3] rounded-sm mb-6">
+                                <img src="https://images.unsplash.com/photo-1558980394-0a37c6fce3fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Shadow Runner">
+                            </div>
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="text-xs text-brand-accent uppercase tracking-widest font-bold">Cafe Racer</span>
+                                    <h3 class="heading-md mt-1 group-hover:text-brand-accent transition-colors">The Shadow Runner</h3>
+                                    <p class="text-brand-lightgray text-sm mt-2">Based on Triumph Thruxton 1200</p>
+                                </div>
+                                <div class="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center group-hover:bg-brand-accent group-hover:border-brand-accent transition-all">
+                                    <svg class="w-4 h-4 transform -rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Featured Item 2 -->
+                        <a href="detail.html?bike=desert-wolf" class="group cursor-pointer gs-reveal block">
+                            <div class="img-container aspect-[4/3] rounded-sm mb-6">
+                                <img src="https://images.unsplash.com/photo-1610647752706-3bb12232b3ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=1453&q=80" alt="Desert Wolf">
+                            </div>
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <span class="text-xs text-brand-accent uppercase tracking-widest font-bold">Scrambler</span>
+                                    <h3 class="heading-md mt-1 group-hover:text-brand-accent transition-colors">Desert Wolf</h3>
+                                    <p class="text-brand-lightgray text-sm mt-2">Based on Ducati Scrambler 800</p>
+                                </div>
+                                <div class="w-10 h-10 border border-white/20 rounded-full flex items-center justify-center group-hover:bg-brand-accent group-hover:border-brand-accent transition-all">
+                                    <svg class="w-4 h-4 transform -rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand Philosophy Mini -->
+            <div class="py-24 bg-brand-dark border-y border-white/5 relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-1/2 h-full opacity-10 pointer-events-none">
+                    <img src="https://images.unsplash.com/photo-1590656364028-3f04b1262d14?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Texture" class="w-full h-full object-cover grayscale">
+                </div>
+                <div class="max-w-5xl mx-auto px-6 text-center relative z-10 gs-reveal">
+                    <svg class="w-12 h-12 mx-auto mb-8 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <h2 class="heading-md mb-6">We don't just modify motorcycles.<br>We distill them to their purest essence.</h2>
+                    <p class="text-brand-lightgray leading-relaxed max-w-2xl mx-auto mb-10 font-light">Every build at Iron & Anvil is a statement against the ordinary. We strip away the plastic and the unnecessary, focusing on raw metal, precise engineering, and visceral riding dynamics. This is bespoke craftsmanship for those who understand the difference.</p>
+                    <a href="story.html" class="btn-custom">Our Philosophy</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-black border-t border-white/10 pt-16 pb-8 mt-24">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="font-heading text-2xl font-bold tracking-widest uppercase flex flex-col leading-none mb-6">
+                        <span>Iron &</span>
+                        <span class="text-brand-accent">Anvil</span>
+                    </div>
+                    <p class="text-brand-lightgray text-sm max-w-sm">Premium custom motorcycles forged for those who refuse to ride stock. Built in Neo-Jakarta, ridden worldwide.</p>
+                </div>
+                <div>
+                    <h4 class="font-heading uppercase tracking-widest text-sm mb-4">Sitemap</h4>
+                    <ul class="space-y-2 text-sm text-brand-lightgray">
+                        <li><a href="catalog.html" class="hover:text-brand-accent transition-colors">Catalog</a></li>
+                        <li><a href="workshop.html" class="hover:text-brand-accent transition-colors">Workshop</a></li>
+                        <li><a href="about.html" class="hover:text-brand-accent transition-colors">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-accent transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading uppercase tracking-widest text-sm mb-4">Account</h4>
+                    <ul class="space-y-2 text-sm text-brand-lightgray">
+                        <li><a href="signin.html" class="hover:text-brand-accent transition-colors">Sign In</a></li>
+                        <li><a href="signup.html" class="hover:text-brand-accent transition-colors">Create Account</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Instagram</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-brand-lightgray">
+                <p>&copy; 2026 Iron & Anvil Custom Co. All rights reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    
+    <!-- Central scripts -->
+    <script src="main.js"></script>
+    <script>
+        // Page-specific animations triggered after loader completes
+        function initPageAnimations() {
+            gsap.to('.parallax-bg', {
+                yPercent: 20,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "#page-home",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+        }
+    </script>
+</body>
+</html>

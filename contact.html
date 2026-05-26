@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact &amp; Book a Build | Iron &amp; Anvil Custom Co.</title>
+    <meta name="description" content="Commission your custom motorcycle with Iron & Anvil. Contact us to start your bespoke build journey. Located in Neo-Jakarta, building for the world.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',
+                            dark: '#141414',
+                            gray: '#2d2d2d',
+                            lightgray: '#888888',
+                            accent: '#D35400',
+                            accentHover: '#E67E22',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .input-field {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 0.75rem 0;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+        .input-field:focus { border-color: #D35400; }
+        .input-field::placeholder { color: #555; }
+        select.input-field option { background: #141414; color: #fff; }
+        .input-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #888;
+            margin-bottom: 0.25rem;
+        }
+        .contact-info-card {
+            background: rgba(20,20,20,0.7);
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 1.5rem;
+            transition: border-color 0.3s ease;
+        }
+        .contact-info-card:hover { border-color: rgba(211, 84, 0, 0.3); }
+        .step-item { display: flex; gap: 1.25rem; align-items: flex-start; }
+        .step-number {
+            width: 2rem; height: 2rem; min-width: 2rem;
+            border: 1px solid rgba(211, 84, 0, 0.4);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            color: #D35400;
+        }
+        .faq-item {
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding: 1.25rem 0;
+        }
+        .faq-toggle { cursor: pointer; display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; }
+        .faq-answer { display: none; padding-top: 0.75rem; color: #888; font-size: 0.875rem; font-weight: 300; line-height: 1.7; }
+        .faq-item.open .faq-answer { display: block; }
+        .faq-icon { transition: transform 0.3s ease; }
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Sticky Navigation -->
+    <nav class="fixed w-full z-50 py-6 px-6 md:px-12 flex justify-between items-center top-0 transition-all duration-300">
+        <a href="index.html" class="logo cursor-pointer font-heading text-2xl font-bold tracking-widest uppercase flex flex-col leading-none">
+            <span>Iron &</span>
+            <span class="text-brand-accent">Anvil</span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex gap-8 items-center">
+            <a href="index.html" class="nav-link" data-target="home">Showroom</a>
+            <a href="catalog.html" class="nav-link" data-target="catalog">Catalog</a>
+            <a href="workshop.html" class="nav-link" data-target="workshop">Workshop</a>
+            <a href="gallery.html" class="nav-link" data-target="gallery">Gallery</a>
+            <a href="about.html" class="nav-link" data-target="about">About</a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-4">
+            <a href="signin.html" class="nav-link text-brand-lightgray hover:text-white">Sign In</a>
+            <a href="contact.html" class="btn-custom btn-primary py-2 px-6 text-xs">Book Build</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-white" id="mobile-menu-btn">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-black z-40 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-center items-center gap-8 font-heading text-2xl uppercase tracking-wider">
+        <button class="absolute top-8 right-8 text-white" id="close-menu-btn">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <a href="index.html" class="mobile-nav-link hover:text-brand-accent transition-colors">Showroom</a>
+        <a href="catalog.html" class="mobile-nav-link hover:text-brand-accent transition-colors">Catalog</a>
+        <a href="workshop.html" class="mobile-nav-link hover:text-brand-accent transition-colors">Workshop</a>
+        <a href="gallery.html" class="mobile-nav-link hover:text-brand-accent transition-colors">Gallery</a>
+        <a href="about.html" class="mobile-nav-link hover:text-brand-accent transition-colors">About</a>
+        <a href="contact.html" class="mobile-nav-link text-brand-accent active font-bold">Book Build</a>
+    </div>
+
+    <main id="main-content">
+
+        <!-- ==================== HERO BANNER ==================== -->
+        <section class="relative pt-32 pb-16 px-6 md:px-12 bg-brand-black overflow-hidden">
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="" class="w-full h-full object-cover grayscale">
+                <div class="absolute inset-0 bg-gradient-to-b from-brand-black/80 to-brand-black"></div>
+            </div>
+            <div class="max-w-7xl mx-auto relative z-10">
+                <p class="font-heading text-brand-accent tracking-[0.3em] uppercase text-xs mb-4 gs-reveal-up">Let's Build Together</p>
+                <h1 class="heading-xl mb-4 gs-reveal-up" style="animation-delay: 0.1s;">Start Your <span class="text-brand-accent">Build</span></h1>
+                <p class="text-brand-lightgray max-w-xl font-light gs-reveal-up" style="animation-delay: 0.2s;">Commissioning a custom motorcycle is a deeply personal journey. We guide you from the first spark of an idea to the final roar of the engine.</p>
+            </div>
+        </section>
+
+        <!-- ==================== HOW IT WORKS ==================== -->
+        <section class="py-16 px-6 md:px-12 bg-brand-dark border-y border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="font-heading uppercase tracking-widest text-sm text-brand-lightgray mb-8 gs-reveal">How It Works</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="step-item gs-reveal">
+                        <div class="step-number">01</div>
+                        <div>
+                            <h4 class="font-heading uppercase tracking-wider text-sm mb-1">Inquiry</h4>
+                            <p class="text-brand-lightgray text-xs font-light">Fill the form with your vision and donor bike details.</p>
+                        </div>
+                    </div>
+                    <div class="step-item gs-reveal">
+                        <div class="step-number">02</div>
+                        <div>
+                            <h4 class="font-heading uppercase tracking-wider text-sm mb-1">Consultation</h4>
+                            <p class="text-brand-lightgray text-xs font-light">We meet (in-person or virtually) to align on vision and budget.</p>
+                        </div>
+                    </div>
+                    <div class="step-item gs-reveal">
+                        <div class="step-number">03</div>
+                        <div>
+                            <h4 class="font-heading uppercase tracking-wider text-sm mb-1">Build</h4>
+                            <p class="text-brand-lightgray text-xs font-light">Our craftsmen get to work. You receive progress updates weekly.</p>
+                        </div>
+                    </div>
+                    <div class="step-item gs-reveal">
+                        <div class="step-number">04</div>
+                        <div>
+                            <h4 class="font-heading uppercase tracking-wider text-sm mb-1">Delivery</h4>
+                            <p class="text-brand-lightgray text-xs font-light">Your machine is tested, photographed, and delivered to your door.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FORM + INFO ==================== -->
+        <section class="py-24 px-6 md:px-12 bg-brand-black">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-16">
+
+                <!-- Info Panel -->
+                <div class="lg:col-span-2 gs-reveal space-y-6">
+                    <div class="contact-info-card rounded-sm">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 min-w-8 flex items-center justify-center border border-brand-accent/30">
+                                <svg class="w-3.5 h-3.5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-heading uppercase tracking-widest text-xs text-brand-lightgray mb-1">The Garage</h4>
+                                <p class="text-sm">1978 Industrial Pkwy, Sector 4<br>Neo-Jakarta, ID 12345</p>
+                                <p class="text-xs text-brand-lightgray mt-1">Mon–Sat: 9AM – 6PM WIB</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card rounded-sm">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 min-w-8 flex items-center justify-center border border-brand-accent/30">
+                                <svg class="w-3.5 h-3.5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-heading uppercase tracking-widest text-xs text-brand-lightgray mb-1">Email</h4>
+                                <p class="text-sm">builds@ironandanvil.co</p>
+                                <p class="text-xs text-brand-lightgray mt-1">We reply within 48 hours</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card rounded-sm">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 min-w-8 flex items-center justify-center border border-brand-accent/30">
+                                <svg class="w-3.5 h-3.5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-heading uppercase tracking-widest text-xs text-brand-lightgray mb-1">Phone</h4>
+                                <p class="text-sm">+62 811-9999-0000</p>
+                                <p class="text-xs text-brand-lightgray mt-1">Direct line to the shop floor</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/6281199990000" target="_blank" class="btn-custom flex items-center gap-3 w-full justify-center">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.183-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.765-5.77zm3.221 8.211c-.173.489-.982.982-1.36.982-.338 0-.916-.184-1.996-.642-1.442-.614-2.39-1.988-2.463-2.086-.073-.098-.588-.78-.588-1.488 0-.708.371-1.057.5-1.196.129-.139.278-.173.37-.173.092 0 .185.002.264.005.088.004.208-.035.326.246.122.293.421 1.026.459 1.103.037.077.061.168.016.265-.045.097-.068.156-.135.234-.068.077-.142.167-.203.234-.067.072-.138.151-.06.284.077.132.343.567.734.921.503.456.93.593 1.061.655.132.062.208.056.287-.035.078-.09.336-.39.427-.525.092-.135.183-.112.302-.068.118.045.753.355.882.419.129.065.215.097.246.151.032.054.032.316-.141.805z"/></svg>
+                        WhatsApp Us Directly
+                    </a>
+
+                    <!-- Social Links -->
+                    <div class="border-t border-white/10 pt-6">
+                        <p class="text-brand-lightgray text-xs uppercase tracking-widest font-heading mb-4">Follow The Build</p>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-10 h-10 border border-white/15 flex items-center justify-center hover:border-brand-accent hover:text-brand-accent transition-all text-brand-lightgray">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                            </a>
+                            <a href="#" class="w-10 h-10 border border-white/15 flex items-center justify-center hover:border-brand-accent hover:text-brand-accent transition-all text-brand-lightgray">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                            </a>
+                            <a href="#" class="w-10 h-10 border border-white/15 flex items-center justify-center hover:border-brand-accent hover:text-brand-accent transition-all text-brand-lightgray">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.624 0 11.99-5.367 11.99-11.988 0-6.62-5.366-11.987-11.99-11.987z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="lg:col-span-3 gs-reveal">
+                    <div class="bg-brand-dark p-8 rounded-sm border border-white/5">
+                        <h2 class="font-heading text-2xl uppercase tracking-wider mb-2">Commission Inquiry</h2>
+                        <p class="text-brand-lightgray text-sm mb-8">Fill in as much detail as you can. The more we know, the better we can match your vision.</p>
+
+                        <form id="contact-form" class="space-y-6" onsubmit="handleContactSubmit(event)">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="input-label" for="c-name">Full Name</label>
+                                    <input id="c-name" type="text" class="input-field" placeholder="John Rider" required>
+                                </div>
+                                <div>
+                                    <label class="input-label" for="c-email">Email Address</label>
+                                    <input id="c-email" type="email" class="input-field" placeholder="you@example.com" required>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="input-label" for="c-phone">Phone / WhatsApp</label>
+                                    <input id="c-phone" type="tel" class="input-field" placeholder="+62 8xx xxxx xxxx">
+                                </div>
+                                <div>
+                                    <label class="input-label" for="c-country">Country</label>
+                                    <input id="c-country" type="text" class="input-field" placeholder="Indonesia">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="input-label" for="c-bike">Donor Bike (if any)</label>
+                                <input id="c-bike" type="text" class="input-field" placeholder="e.g. Triumph Bonneville T100, 2019">
+                            </div>
+                            <div>
+                                <label class="input-label" for="c-style">Build Style</label>
+                                <select id="c-style" class="input-field">
+                                    <option value="" disabled selected>Select a style...</option>
+                                    <option>Cafe Racer</option>
+                                    <option>Scrambler</option>
+                                    <option>Bobber</option>
+                                    <option>Brat Style</option>
+                                    <option>Tracker</option>
+                                    <option>Custom / Undecided</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="input-label" for="c-budget">Estimated Budget (USD)</label>
+                                <select id="c-budget" class="input-field">
+                                    <option value="" disabled selected>Select a range...</option>
+                                    <option>Under $5,000</option>
+                                    <option>$5,000 – $10,000</option>
+                                    <option>$10,000 – $20,000</option>
+                                    <option>$20,000 – $50,000</option>
+                                    <option>$50,000+</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="input-label" for="c-vision">Your Vision</label>
+                                <textarea id="c-vision" rows="5" required class="input-field" placeholder="Describe the mood, look, and feel of your dream machine. Inspiration images, references, and use case are all helpful..."></textarea>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <input id="c-newsletter" type="checkbox" class="accent-brand-accent mt-0.5 w-3 h-3 shrink-0">
+                                <label for="c-newsletter" class="text-brand-lightgray text-xs leading-relaxed cursor-pointer">Subscribe to the Iron & Anvil newsletter for build updates and garage exclusives.</label>
+                            </div>
+                            <button id="contact-submit" type="submit" class="btn-custom btn-primary w-full mt-2">Send Inquiry →</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== FAQ ==================== -->
+        <section class="py-24 px-6 md:px-12 bg-brand-dark border-t border-white/5">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-12 gs-reveal">
+                    <p class="font-heading text-brand-accent tracking-[0.3em] uppercase text-xs mb-4">Got Questions?</p>
+                    <h2 class="heading-lg">FAQ</h2>
+                </div>
+                <div class="gs-reveal" id="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                            <span class="font-heading uppercase tracking-wider text-sm">How long does a custom build take?</span>
+                            <svg class="faq-icon w-5 h-5 text-brand-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                        </button>
+                        <div class="faq-answer">Most builds take between 3 to 9 months depending on complexity, parts availability, and workshop queue position. Full ground-up builds naturally take longer than targeted modifications.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                            <span class="font-heading uppercase tracking-wider text-sm">Do I need to provide a donor bike?</span>
+                            <svg class="faq-icon w-5 h-5 text-brand-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                        </button>
+                        <div class="faq-answer">Not necessarily. We maintain a curated selection of donor bikes we can source on your behalf, or you can bring your own machine. Either way works — we'll advise on the best platform for your vision.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                            <span class="font-heading uppercase tracking-wider text-sm">Do you ship internationally?</span>
+                            <svg class="faq-icon w-5 h-5 text-brand-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                        </button>
+                        <div class="faq-answer">Yes. We have successfully shipped builds to 32 countries across Europe, North America, the Middle East, and Asia-Pacific. We handle all crating, export documentation, and coordinate with trusted freight partners worldwide.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                            <span class="font-heading uppercase tracking-wider text-sm">What's the minimum budget for a build?</span>
+                            <svg class="faq-icon w-5 h-5 text-brand-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                        </button>
+                        <div class="faq-answer">Targeted modifications start from around $3,000 USD. A full ground-up custom build typically begins at $12,000 USD and scales with complexity, materials, and custom fabrication requirements.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-toggle" onclick="toggleFaq(this)">
+                            <span class="font-heading uppercase tracking-wider text-sm">Can I visit the workshop during the build?</span>
+                            <svg class="faq-icon w-5 h-5 text-brand-accent shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                        </button>
+                        <div class="faq-answer">Absolutely — we actively encourage it. Scheduled workshop visits during key build milestones help ensure the machine aligns with your vision. Remote clients receive high-resolution photo and video updates at each stage.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="font-heading text-2xl font-bold tracking-widest uppercase flex flex-col leading-none mb-6">
+                        <span>Iron &</span>
+                        <span class="text-brand-accent">Anvil</span>
+                    </div>
+                    <p class="text-brand-lightgray text-sm max-w-sm">Premium custom motorcycles forged for those who refuse to ride stock. Built in Neo-Jakarta, ridden worldwide.</p>
+                </div>
+                <div>
+                    <h4 class="font-heading uppercase tracking-widest text-sm mb-4">Sitemap</h4>
+                    <ul class="space-y-2 text-sm text-brand-lightgray">
+                        <li><a href="catalog.html" class="hover:text-brand-accent transition-colors">Catalog</a></li>
+                        <li><a href="workshop.html" class="hover:text-brand-accent transition-colors">Workshop</a></li>
+                        <li><a href="about.html" class="hover:text-brand-accent transition-colors">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-accent transition-colors font-bold text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading uppercase tracking-widest text-sm mb-4">Account</h4>
+                    <ul class="space-y-2 text-sm text-brand-lightgray">
+                        <li><a href="signin.html" class="hover:text-brand-accent transition-colors">Sign In</a></li>
+                        <li><a href="signup.html" class="hover:text-brand-accent transition-colors">Create Account</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Instagram</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-brand-lightgray">
+                <p>&copy; 2026 Iron & Anvil Custom Co. All rights reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        function initPageAnimations() {}
+
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+            if (!isOpen) item.classList.add('open');
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('contact-submit');
+            btn.textContent = 'Sending Inquiry...';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.textContent = 'Send Inquiry →';
+                btn.disabled = false;
+                alert("Inquiry sent! We'll be in touch within 48 hours. (Demo only)");
+                e.target.reset();
+            }, 1800);
+        }
+    </script>
+</body>
+</html>

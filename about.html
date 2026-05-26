@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Iron &amp; Anvil Custom Co.</title>
+    <meta name="description" content="Learn about Iron & Anvil Custom Co. — our history, philosophy, the master builders behind the machines, and what drives us to forge exceptional custom motorcycles.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',
+                            dark: '#141414',
+                            gray: '#2d2d2d',
+                            lightgray: '#888888',
+                            accent: '#D35400',
+                            accentHover: '#E67E22',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Oswald', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .stat-card {
+            border-top: 1px solid rgba(211, 84, 0, 0.4);
+            padding-top: 1.5rem;
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            padding-bottom: 2.5rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.4rem;
+            width: 1px;
+            height: 100%;
+            background: rgba(255,255,255,0.08);
+        }
+        .timeline-item:last-child::before { display: none; }
+        .timeline-dot {
+            position: absolute;
+            left: -4px;
+            top: 0.35rem;
+            width: 9px;
+            height: 9px;
+            background: #D35400;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(211, 84, 0, 0.6);
+        }
+        .team-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .team-card-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.4) 60%, transparent 100%);
+            padding: 1.5rem;
+            transform: translateY(30%);
+            transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .team-card:hover .team-card-overlay { transform: translateY(0); }
+        .value-card {
+            border: 1px solid rgba(255,255,255,0.05);
+            background: rgba(20,20,20,0.6);
+            padding: 2rem;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+        .value-card:hover { border-color: rgba(211, 84, 0, 0.3); transform: translateY(-4px); }
+        .value-icon {
+            width: 2.5rem; height: 2.5rem;
+            background: rgba(211, 84, 0, 0.12);
+            border: 1px solid rgba(211, 84, 0, 0.25);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Sticky Navigation -->
+    <nav class="fixed w-full z-50 py-6 px-6 md:px-12 flex justify-between items-center top-0 transition-all duration-300">
+        <a href="index.html" class="logo cursor-pointer font-heading text-2xl font-bold tracking-widest uppercase flex flex-col leading-none">
+            <span>Iron &</span>
+            <span class="text-brand-accent">Anvil</span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex gap-8 items-center">
+            <a href="index.html" class="nav-link" data-target="home">Showroom</a>
+            <a href="catalog.html" class="nav-link" data-target="catalog">Catalog</a>
+            <a href="workshop.html" class="nav-link" data-target="workshop">Workshop</a>
+            <a href="gallery.html" class="nav-link" data-target="gallery">Gallery</a>
+            <a href="about.html" class="nav-link active" data-target="about">About</a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-4">
+            <a href="signin.html" class="nav-link text-brand-lightgray hover:text-white">Sign In</a>
+            <a href="contact.html" class="btn-custom py-2 px-6 text-xs">Book Build</a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-white" id="mobile-menu-btn">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-black z-40 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-center items-center gap-8 font-heading text-2xl uppercase tracking-wider">
+        <button class="absolute top-8 right-8 text-white" id="close-menu-btn">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <a href="index.html" class="mobile-nav-link hover:text-brand-accent transition-colors">Showroom</a>
+        <a href="catalog.html" class="mobile-nav-link hover:text-brand-accent transition-colors">Catalog</a>
+        <a href="workshop.html" class="mobile-nav-link hover:text-brand-accent transition-colors">Workshop</a>
+        <a href="gallery.html" class="mobile-nav-link hover:text-brand-accent transition-colors">Gallery</a>
+        <a href="about.html" class="mobile-nav-link text-brand-accent">About</a>
+        <a href="contact.html" class="mobile-nav-link hover:text-brand-accent transition-colors">Book Build</a>
+    </div>
+
+    <main id="main-content">
+
+        <!-- ==================== HERO ==================== -->
+        <section class="relative h-[75vh] flex items-end justify-start overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Iron & Anvil Workshop" class="w-full h-full object-cover opacity-50">
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/40 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-brand-black/60 to-transparent"></div>
+            </div>
+            <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pb-16 w-full">
+                <p class="font-heading text-brand-accent tracking-[0.3em] uppercase text-sm mb-4 gs-reveal-up">Est. 2012 · Neo-Jakarta</p>
+                <h1 class="heading-xl mb-4 gs-reveal-up" style="animation-delay: 0.15s;">The <span class="text-stroke">Iron</span> &<br>Anvil Story</h1>
+                <p class="text-brand-lightgray max-w-lg font-light gs-reveal-up" style="animation-delay: 0.3s;">Born from a backyard garage and an obsession with purity of form. We are not a factory. We are craftsmen.</p>
+            </div>
+        </section>
+
+        <!-- ==================== STATS ==================== -->
+        <section class="py-20 px-6 md:px-12 bg-brand-black border-b border-white/5">
+            <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="stat-card gs-reveal">
+                    <div class="heading-lg text-brand-accent">200+</div>
+                    <p class="text-brand-lightgray text-sm mt-1 uppercase tracking-wider font-heading">Custom Builds</p>
+                </div>
+                <div class="stat-card gs-reveal">
+                    <div class="heading-lg text-brand-accent">12+</div>
+                    <p class="text-brand-lightgray text-sm mt-1 uppercase tracking-wider font-heading">Years Forging</p>
+                </div>
+                <div class="stat-card gs-reveal">
+                    <div class="heading-lg text-brand-accent">18</div>
+                    <p class="text-brand-lightgray text-sm mt-1 uppercase tracking-wider font-heading">Awards Won</p>
+                </div>
+                <div class="stat-card gs-reveal">
+                    <div class="heading-lg text-brand-accent">32</div>
+                    <p class="text-brand-lightgray text-sm mt-1 uppercase tracking-wider font-heading">Countries Shipped</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ORIGIN STORY ==================== -->
+        <section class="py-28 px-6 md:px-12 bg-brand-black">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="gs-reveal">
+                    <div class="img-container aspect-[4/5] rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1590656364028-3f04b1262d14?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Founder at work">
+                    </div>
+                </div>
+                <div class="gs-reveal">
+                    <p class="font-heading text-brand-accent tracking-[0.3em] uppercase text-xs mb-4">Our Origin</p>
+                    <h2 class="heading-lg mb-8">Forged in <span class="text-brand-accent">Obsession</span></h2>
+                    <div class="space-y-5 text-brand-lightgray font-light leading-relaxed">
+                        <p>It started in 2012 with a borrowed Honda CB550, a cluttered backyard garage, and a single conviction: every motorcycle deserves to be extraordinary. Founders Raka and Maya began stripping, rebuilding, and reimagining machines that most people had written off.</p>
+                        <p>Word spread. The builds got bolder. The garage got bigger. But the philosophy never changed — each machine is a collaboration between builder and rider, a physical extension of a person's spirit expressed in steel and chrome.</p>
+                        <p>Today Iron &amp; Anvil is recognized globally as one of Asia's premier custom motorcycle houses. We ship worldwide, but we build with the soul of a small workshop, because that's what we are — craftsmen, not a factory.</p>
+                    </div>
+                    <a href="story.html" class="btn-custom mt-10 inline-flex">Read Full Story</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== OUR VALUES ==================== -->
+        <section class="py-28 px-6 md:px-12 bg-brand-dark border-y border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16 gs-reveal">
+                    <p class="font-heading text-brand-accent tracking-[0.3em] uppercase text-xs mb-4">What Drives Us</p>
+                    <h2 class="heading-lg">Our <span class="text-brand-accent">Values</span></h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="value-card gs-reveal">
+                        <div class="value-icon">
+                            <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                        </div>
+                        <h3 class="font-heading uppercase tracking-wider text-lg mb-3">Radical Honesty</h3>
+                        <p class="text-brand-lightgray text-sm font-light leading-relaxed">We tell you what your bike needs, not what makes us more money. Every component earns its place on the machine.</p>
+                    </div>
+                    <div class="value-card gs-reveal">
+                        <div class="value-icon">
+                            <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                        </div>
+                        <h3 class="font-heading uppercase tracking-wider text-lg mb-3">Precise Craftsmanship</h3>
+                        <p class="text-brand-lightgray text-sm font-light leading-relaxed">Our builders apprenticed for years before touching a client's machine. Precision isn't a goal — it's the baseline.</p>
+                    </div>
+                    <div class="value-card gs-reveal">
+                        <div class="value-icon">
+                            <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                        </div>
+                        <h3 class="font-heading uppercase tracking-wider text-lg mb-3">Rider-First Design</h3>
+                        <p class="text-brand-lightgray text-sm font-light leading-relaxed">Beautiful bikes that actually ride. We never sacrifice ergonomics, safety, or performance for aesthetics alone.</p>
+                    </div>
+                    <div class="value-card gs-reveal">
+                        <div class="value-icon">
+                            <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                        </div>
+                        <h3 class="font-heading uppercase tracking-wider text-lg mb-3">Global Perspective</h3>
+                        <p class="text-brand-lightgray text-sm font-light leading-relaxed">Inspired by scenes from Tokyo to Detroit, we blend global custom culture with the raw energy of Southeast Asia.</p>
+                    </div>
+                    <div class="value-card gs-reveal">
+                        <div class="value-icon">
+                            <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+                        </div>
+                        <h3 class="font-heading uppercase tracking-wider text-lg mb-3">Sustainable Builds</h3>
+                        <p class="text-brand-lightgray text-sm font-light leading-relaxed">We restore and repurpose over discard. Most donor bikes leave our shop running better than the day they rolled off the line.</p>
+                    </div>
+                    <div class="value-card gs-reveal">
+                        <div class="value-icon">
+                            <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <h3 class="font-heading uppercase tracking-wider text-lg mb-3">Community First</h3>
+                        <p class="text-brand-lightgray text-sm font-light leading-relaxed">From free workshops to charity rides, we give back to the culture that raised us. The riding community is family.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TEAM ==================== -->
+        <section class="py-28 px-6 md:px-12 bg-brand-black">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gs-reveal">
+                    <div>
+                        <p class="font-heading text-brand-accent tracking-[0.3em] uppercase text-xs mb-4">The Builders</p>
+                        <h2 class="heading-lg">Meet The <span class="text-brand-accent">Crew</span></h2>
+                    </div>
+                    <p class="text-brand-lightgray max-w-xs text-sm font-light mt-4 md:mt-0">Every great machine starts with great hands. These are the people behind your dream build.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Team Member 1 -->
+                    <div class="team-card img-container aspect-[3/4] rounded-sm gs-reveal">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Raka Wirawan">
+                        <div class="team-card-overlay">
+                            <span class="text-xs text-brand-accent uppercase tracking-widest font-heading">Co-Founder</span>
+                            <h3 class="font-heading text-xl uppercase mt-1">Raka Wirawan</h3>
+                            <p class="text-brand-lightgray text-xs mt-2 font-light">Lead fabricator. 20 years bending metal and breaking limits.</p>
+                        </div>
+                    </div>
+                    <!-- Team Member 2 -->
+                    <div class="team-card img-container aspect-[3/4] rounded-sm gs-reveal">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Maya Sutrisno">
+                        <div class="team-card-overlay">
+                            <span class="text-xs text-brand-accent uppercase tracking-widest font-heading">Co-Founder</span>
+                            <h3 class="font-heading text-xl uppercase mt-1">Maya Sutrisno</h3>
+                            <p class="text-brand-lightgray text-xs mt-2 font-light">Creative director. Every paint scheme starts with her vision.</p>
+                        </div>
+                    </div>
+                    <!-- Team Member 3 -->
+                    <div class="team-card img-container aspect-[3/4] rounded-sm gs-reveal">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bimo Santoso">
+                        <div class="team-card-overlay">
+                            <span class="text-xs text-brand-accent uppercase tracking-widest font-heading">Head Mechanic</span>
+                            <h3 class="font-heading text-xl uppercase mt-1">Bimo Santoso</h3>
+                            <p class="text-brand-lightgray text-xs mt-2 font-light">Engine whisperer. If it has a heartbeat, Bimo tunes it.</p>
+                        </div>
+                    </div>
+                    <!-- Team Member 4 -->
+                    <div class="team-card img-container aspect-[3/4] rounded-sm gs-reveal">
+                        <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Andi Pratama">
+                        <div class="team-card-overlay">
+                            <span class="text-xs text-brand-accent uppercase tracking-widest font-heading">Custom Painter</span>
+                            <h3 class="font-heading text-xl uppercase mt-1">Andi Pratama</h3>
+                            <p class="text-brand-lightgray text-xs mt-2 font-light">Spray gun virtuoso. Finishes that stop shows worldwide.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TIMELINE ==================== -->
+        <section class="py-28 px-6 md:px-12 bg-brand-dark border-t border-white/5">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div class="gs-reveal">
+                    <p class="font-heading text-brand-accent tracking-[0.3em] uppercase text-xs mb-4">Milestones</p>
+                    <h2 class="heading-lg mb-12">A Decade of <span class="text-brand-accent">Steel</span></h2>
+                    <div class="space-y-0">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <p class="text-brand-accent font-heading text-sm uppercase tracking-widest mb-1">2012</p>
+                            <h4 class="font-heading uppercase text-lg">The Backyard Begins</h4>
+                            <p class="text-brand-lightgray text-sm font-light mt-1">Raka & Maya complete their first build — a stripped CB550 — in a rented garage.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <p class="text-brand-accent font-heading text-sm uppercase tracking-widest mb-1">2015</p>
+                            <h4 class="font-heading uppercase text-lg">First International Award</h4>
+                            <p class="text-brand-lightgray text-sm font-light mt-1">"The Iron Mantis" wins Best Cafe Racer at the Custom Culture Asia Festival.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <p class="text-brand-accent font-heading text-sm uppercase tracking-widest mb-1">2018</p>
+                            <h4 class="font-heading uppercase text-lg">New Forge, New Scale</h4>
+                            <p class="text-brand-lightgray text-sm font-light mt-1">Moved to the current 2,000 sqm industrial facility in Sector 4, Neo-Jakarta.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <p class="text-brand-accent font-heading text-sm uppercase tracking-widest mb-1">2021</p>
+                            <h4 class="font-heading uppercase text-lg">100th Build Delivered</h4>
+                            <p class="text-brand-lightgray text-sm font-light mt-1">Celebrated with the Centennial Edition — a one-off bobber shipped to Oslo, Norway.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <p class="text-brand-accent font-heading text-sm uppercase tracking-widest mb-1">2024</p>
+                            <h4 class="font-heading uppercase text-lg">Electric Division Launched</h4>
+                            <p class="text-brand-lightgray text-sm font-light mt-1">Iron & Anvil begins exploring EV conversions — custom soul meets a silent future.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gs-reveal flex flex-col justify-center">
+                    <div class="img-container aspect-[4/5] rounded-sm">
+                        <img src="https://images.unsplash.com/photo-1580310614729-ccd69652491d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" alt="Workshop timeline">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CTA ==================== -->
+        <section class="py-28 px-6 md:px-12 bg-brand-black text-center gs-reveal">
+            <div class="max-w-2xl mx-auto">
+                <svg class="w-12 h-12 mx-auto mb-8 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <h2 class="heading-lg mb-6">Ready to Start Your <span class="text-brand-accent">Build?</span></h2>
+                <p class="text-brand-lightgray font-light mb-10">Every great machine starts with a conversation. Tell us your vision and we'll make it real.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="contact.html" class="btn-custom btn-primary">Commission a Build</a>
+                    <a href="catalog.html" class="btn-custom">Browse Catalog</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="font-heading text-2xl font-bold tracking-widest uppercase flex flex-col leading-none mb-6">
+                        <span>Iron &</span>
+                        <span class="text-brand-accent">Anvil</span>
+                    </div>
+                    <p class="text-brand-lightgray text-sm max-w-sm">Premium custom motorcycles forged for those who refuse to ride stock. Built in Neo-Jakarta, ridden worldwide.</p>
+                </div>
+                <div>
+                    <h4 class="font-heading uppercase tracking-widest text-sm mb-4">Sitemap</h4>
+                    <ul class="space-y-2 text-sm text-brand-lightgray">
+                        <li><a href="catalog.html" class="hover:text-brand-accent transition-colors">Catalog</a></li>
+                        <li><a href="workshop.html" class="hover:text-brand-accent transition-colors">Workshop</a></li>
+                        <li><a href="about.html" class="hover:text-brand-accent transition-colors font-bold text-white">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-accent transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading uppercase tracking-widest text-sm mb-4">Account</h4>
+                    <ul class="space-y-2 text-sm text-brand-lightgray">
+                        <li><a href="signin.html" class="hover:text-brand-accent transition-colors">Sign In</a></li>
+                        <li><a href="signup.html" class="hover:text-brand-accent transition-colors">Create Account</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">Instagram</a></li>
+                        <li><a href="#" class="hover:text-brand-accent transition-colors">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-brand-lightgray">
+                <p>&copy; 2026 Iron & Anvil Custom Co. All rights reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white">Privacy Policy</a>
+                    <a href="#" class="hover:text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        function initPageAnimations() {}
+    </script>
+</body>
+</html>
